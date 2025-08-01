@@ -1,0 +1,127 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { PieChart, Pie, Cell, Tooltip } from "recharts";
+import { CameraIcon, ArchiveIcon, PencilIcon, Trash2Icon } from "lucide-react";
+
+const dataStatus = [
+  { name: 'À faire', value: 6, color: '#ef4444' },
+  { name: 'En cours', value: 3, color: '#facc15' },
+  { name: 'Fait', value: 12, color: '#22c55e' },
+];
+
+const eneriaYellow = '#FFC837';
+const eneriaDark = '#1C1C1C';
+const eneriaGray = '#F3F4F6';
+
+export default function EneriaApp() {
+  return (
+    <div className="min-h-screen bg-[url('/caterpillar.jpg')] bg-cover bg-fixed bg-center text-gray-900 px-6 py-8" style={{ backgroundColor: eneriaGray }}>
+      <header className="w-full flex items-center justify-between px-6 py-4 bg-white/90 shadow-xl rounded-2xl mb-8 border border-gray-200">
+        <img src="/logo-eneria-cat.png" alt="Logo ENERIA CAT" className="h-12" />
+        <h1 className="text-3xl font-bold tracking-tight text-[${eneriaDark}]">Gestion des Réserves</h1>
+      </header>
+
+      <Tabs defaultValue="accueil" className="space-y-8">
+        <TabsList className="grid grid-cols-4 gap-4 bg-white/90 rounded-2xl p-3 shadow-md border border-gray-200">
+          <TabsTrigger value="accueil">🏠 Accueil</TabsTrigger>
+          <TabsTrigger value="chantier">📄 Chantier</TabsTrigger>
+          <TabsTrigger value="nouvelle">🆕 Réserve</TabsTrigger>
+          <TabsTrigger value="dashboard">📊 Tableau</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="accueil">
+          <Card className="rounded-2xl shadow-xl border border-gray-200">
+            <CardContent className="space-y-6 p-6 bg-white/80">
+              <h2 className="text-xl font-bold text-[${eneriaDark}]">Chantiers en cours</h2>
+              <ul className="list-disc pl-4 space-y-1 text-gray-800">
+                <li>Chantier A</li>
+                <li>Chantier B</li>
+              </ul>
+              <h3 className="text-lg font-semibold text-[${eneriaDark}]">Statut des réserves</h3>
+              <PieChart width={280} height={200}>
+                <Pie data={dataStatus} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={60}>
+                  {dataStatus.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+              <div>
+                <h2 className="text-lg font-semibold text-red-600">Échéances aujourd’hui</h2>
+                <ul className="list-disc pl-4">
+                  <li>Réserve 1 - Chantier A</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="chantier">
+          <Card className="rounded-2xl shadow-xl border border-gray-200">
+            <CardContent className="space-y-6 p-6 bg-white/80">
+              <h2 className="text-2xl font-bold text-[${eneriaDark}]">Chantier A</h2>
+              <p className="text-gray-600">📍 Paris</p>
+              <div className="grid gap-4">
+                <div className="border p-4 rounded-xl bg-white shadow space-y-3">
+                  <img src="/photo.jpg" className="w-full rounded-xl" alt="Réserve" />
+                  <div className="flex justify-between items-center text-sm text-gray-700">
+                    <span>Catégorie: Électrique</span>
+                    <span>Status: À faire</span>
+                  </div>
+                  <p className="text-sm text-gray-500">Créée le : 01/08/2025</p>
+                  <div className="flex gap-3 pt-2">
+                    <Button className="bg-[${eneriaYellow}] hover:bg-yellow-500 text-black"><PencilIcon className="h-4 w-4 mr-1" /> Modifier</Button>
+                    <Button variant="ghost"><ArchiveIcon className="h-4 w-4 mr-1" /> Archiver</Button>
+                    <Button variant="destructive"><Trash2Icon className="h-4 w-4 mr-1" /> Supprimer</Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="nouvelle">
+          <Card className="rounded-2xl shadow-xl border border-gray-200">
+            <CardContent className="space-y-6 p-6 bg-white/80">
+              <h2 className="text-2xl font-bold text-[${eneriaDark}]">Nouvelle Réserve</h2>
+              <Button className="bg-[${eneriaYellow}] hover:bg-yellow-500 text-black"><CameraIcon className="mr-2 h-4 w-4" /> Prendre une photo</Button>
+              <Textarea placeholder="Ajouter une annotation..." className="resize-none" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Input placeholder="Catégorie" />
+                <Input type="date" placeholder="Échéance" />
+              </div>
+              <Input placeholder="Email associé à la catégorie" />
+              <Button className="w-full bg-[${eneriaYellow}] hover:bg-yellow-500 text-black">Enregistrer la réserve</Button>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="dashboard">
+          <Card className="rounded-2xl shadow-xl border border-gray-200">
+            <CardContent className="space-y-6 p-6 bg-white/80">
+              <h2 className="text-2xl font-bold text-[${eneriaDark}]">Tableau de Bord</h2>
+              <ul className="list-disc pl-5 space-y-1 text-gray-700">
+                <li>Réserves totales : 25</li>
+                <li>Réserves en retard : 4</li>
+              </ul>
+              <PieChart width={280} height={200}>
+                <Pie data={dataStatus} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={60}>
+                  {dataStatus.map((entry, index) => (
+                    <Cell key={`cell-dash-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+              <Button className="w-full bg-[${eneriaYellow}] hover:bg-yellow-500 text-black">Envoyer une notification</Button>
+              <p className="text-sm text-gray-500 mt-2">📨 Historique des rappels envoyé à consulter...</p>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
